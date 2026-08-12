@@ -1,0 +1,291 @@
+============================================================
+Question: Who is Araya's mother?
+
+Retrieved Context:
+female(araya).
+parent(ryoshu, araya).
+mother(X, Y) :- parent(X, Y), female(X).
+parent(shiomi, ryoshu).
+female(ryoshu).
+
+Generated Query: mother(X, araya)
+Predicted: ryoshu
+Expected : ryoshu
+✓ Correct
+
+Inference Trace:
+1. parent(ryoshu, araya) [FACT]
+2. female(ryoshu) [FACT]
+3. mother(ryoshu, araya) [DERIVED]
+============================================================
+Question: Is Ryoshu the mother of Araya?
+
+Retrieved Context:
+parent(ryoshu, araya).
+female(ryoshu).
+parent(shiomi, ryoshu).
+parent(rien, ryoshu).
+female(araya).
+
+Generated Query: mother(ryoshu, araya)
+Predicted: yes
+Expected : yes
+✓ Correct
+
+Inference Trace:
+1. parent(ryoshu, araya) [FACT]
+2. female(ryoshu) [FACT]
+3. mother(ryoshu, araya) [DERIVED]
+============================================================
+Question: Who is Ryoshu's child?
+
+Retrieved Context:
+parent(ryoshu, araya).
+female(ryoshu).
+parent(shiomi, ryoshu).
+parent(rien, ryoshu).
+female(shiomi).
+
+Generated Query: parent(ryoshu, X)
+Predicted: araya
+Expected : araya
+✓ Correct
+
+Inference Trace:
+1. parent(ryoshu, araya) [FACT]
+============================================================
+Question: Who is Ryoshu's mother?
+
+Retrieved Context:
+female(ryoshu).
+parent(ryoshu, araya).
+parent(shiomi, ryoshu).
+parent(rien, ryoshu).
+female(shiomi).
+
+Generated Query: mother(X, ryoshu)
+Predicted: shiomi
+Expected : shiomi
+✓ Correct
+
+Inference Trace:
+1. parent(shiomi, ryoshu) [FACT]
+2. female(shiomi) [FACT]
+3. mother(shiomi, ryoshu) [DERIVED]
+============================================================
+Question: Who is Ryoshu's father?
+
+Retrieved Context:
+parent(ryoshu, araya).
+parent(shiomi, ryoshu).
+female(ryoshu).
+parent(rien, ryoshu).
+female(shiomi).
+
+Generated Query: father(X, ryoshu)
+Predicted: rien
+Expected : rien
+✓ Correct
+
+Inference Trace:
+1. parent(rien, ryoshu) [FACT]
+2. male(rien) [FACT]
+3. father(rien, ryoshu) [DERIVED]
+============================================================
+Question: Who is Araya's grandmother?
+
+Retrieved Context:
+female(araya).
+parent(ryoshu, araya).
+grandmother(X, Y) :- grandparent(X, Y), female(X).
+grandfather(X, Y) :- grandparent(X, Y), male(X).
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+
+Generated Query: grandmother(X, araya)
+Predicted: shiomi
+Expected : shiomi
+✓ Correct
+
+Inference Trace:
+1. parent(shiomi, ryoshu) [FACT]
+2. parent(ryoshu, araya) [FACT]
+3. grandparent(shiomi, araya) [DERIVED]
+4. female(shiomi) [FACT]
+5. grandmother(shiomi, araya) [DERIVED]
+============================================================
+Question: Who is Araya's grandfather?
+
+Retrieved Context:
+female(araya).
+parent(ryoshu, araya).
+grandfather(X, Y) :- grandparent(X, Y), male(X).
+grandmother(X, Y) :- grandparent(X, Y), female(X).
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+
+Generated Query: grandfather(X, araya)
+Predicted: rien
+Expected : rien
+✓ Correct
+
+Inference Trace:
+1. parent(rien, ryoshu) [FACT]
+2. parent(ryoshu, araya) [FACT]
+3. grandparent(rien, araya) [DERIVED]
+4. male(rien) [FACT]
+5. grandfather(rien, araya) [DERIVED]
+============================================================
+Question: Is Shiomi Araya's grandmother?
+
+Retrieved Context:
+parent(shiomi, ryoshu).
+parent(ryoshu, araya).
+female(shiomi).
+female(araya).
+female(ryoshu).
+
+Generated Query: grandmother(shiomi, araya)
+Predicted: yes
+Expected : yes
+✓ Correct
+
+Inference Trace:
+1. parent(shiomi, ryoshu) [FACT]
+2. parent(ryoshu, araya) [FACT]
+3. grandparent(shiomi, araya) [DERIVED]
+4. female(shiomi) [FACT]
+5. grandmother(shiomi, araya) [DERIVED]
+============================================================
+Question: Is Rien Araya's grandfather?
+
+Retrieved Context:
+parent(ryoshu, araya).
+female(araya).
+parent(rien, ryoshu).
+grandfather(X, Y) :- grandparent(X, Y), male(X).
+male(rien).
+
+Generated Query: grandfather(rien, araya)
+Predicted: yes
+Expected : yes
+✓ Correct
+
+Inference Trace:
+1. parent(rien, ryoshu) [FACT]
+2. parent(ryoshu, araya) [FACT]
+3. grandparent(rien, araya) [DERIVED]
+4. male(rien) [FACT]
+5. grandfather(rien, araya) [DERIVED]
+============================================================
+Question: Who is Ryoshu's daughter?
+
+Retrieved Context:
+female(ryoshu).
+parent(ryoshu, araya).
+parent(shiomi, ryoshu).
+parent(rien, ryoshu).
+female(shiomi).
+
+Generated Query: daughter(X, ryoshu)
+Predicted: araya
+Expected : araya
+✓ Correct
+
+Inference Trace:
+1. parent(ryoshu, araya) [FACT]
+2. female(araya) [FACT]
+3. daughter(araya, ryoshu) [DERIVED]
+============================================================
+Question: Who is Araya's parent?
+
+Retrieved Context:
+female(araya).
+parent(ryoshu, araya).
+parent(rien, ryoshu).
+parent(shiomi, ryoshu).
+parent(dias, matthias).
+
+Generated Query: parent(X, araya)
+Predicted: ryoshu
+Expected : ryoshu
+✓ Correct
+
+Inference Trace:
+1. parent(ryoshu, araya) [FACT]
+============================================================
+Question: Who is Matthias's mother?
+
+Retrieved Context:
+male(matthias).
+parent(dias, matthias).
+sibling(rien, matthias).
+parent(ricardo, matthias).
+mother(X, Y) :- parent(X, Y), female(X).
+
+Generated Query: mother(X, matthias)
+Predicted: dias
+Expected : dias
+✓ Correct
+
+Inference Trace:
+1. parent(dias, matthias) [FACT]
+2. female(dias) [FACT]
+3. mother(dias, matthias) [DERIVED]
+============================================================
+Question: Who is Matthias's father?
+
+Retrieved Context:
+parent(dias, matthias).
+male(matthias).
+sibling(rien, matthias).
+parent(ricardo, matthias).
+father(X, Y) :- parent(X, Y), male(X).
+
+Generated Query: father(X, matthias)
+Predicted: ricardo
+Expected : ricardo
+✓ Correct
+
+Inference Trace:
+1. parent(ricardo, matthias) [FACT]
+2. male(ricardo) [FACT]
+3. father(ricardo, matthias) [DERIVED]
+============================================================
+Question: Is Ricardo the father of Araya?
+
+Retrieved Context:
+male(ricardo).
+parent(ricardo, matthias).
+parent(ryoshu, araya).
+female(araya).
+parent(dias, matthias).
+
+Generated Query: father(ricardo, araya)
+Predicted: no
+Expected : no
+✓ Correct
+
+Inference Trace:
+1. parent(ricardo, araya) [REQUIRED]
+2. parent(ricardo, araya) [NOT FOUND]
+3. father(ricardo, araya) [FAILED]
+============================================================
+Question: Is Araya the mother of Ryoshu?
+
+Retrieved Context:
+parent(ryoshu, araya).
+female(ryoshu).
+parent(shiomi, ryoshu).
+female(araya).
+parent(rien, ryoshu).
+
+Generated Query: mother(araya, ryoshu)
+Predicted: no
+Expected : no
+✓ Correct
+
+Inference Trace:
+1. parent(araya, ryoshu) [REQUIRED]
+2. parent(araya, ryoshu) [NOT FOUND]
+3. mother(araya, ryoshu) [FAILED]
+
+Accuracy: 15/15 (100.0%)

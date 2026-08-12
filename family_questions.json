@@ -1,0 +1,62 @@
+[
+  {
+      "question": "Who is Araya's mother?",
+      "expected": "ryoshu"
+  },
+  {
+      "question": "Is Ryoshu the mother of Araya?",
+      "expected": "yes"
+  },
+  {
+      "question": "Who is Ryoshu's child?",
+      "expected": "araya"
+  },
+  {
+      "question": "Who is Ryoshu's mother?",
+      "expected": "shiomi"
+  },
+  {
+      "question": "Who is Ryoshu's father?",
+      "expected": "rien"
+  },
+  {
+      "question": "Who is Araya's grandmother?",
+      "expected": "shiomi"
+  },
+  {
+      "question": "Who is Araya's grandfather?",
+      "expected": "rien"
+  },
+  {
+      "question": "Is Shiomi Araya's grandmother?",
+      "expected": "yes"
+  },
+  {
+      "question": "Is Rien Araya's grandfather?",
+      "expected": "yes"
+  },
+  {
+      "question": "Who is Ryoshu's daughter?",
+      "expected": "araya"
+  },
+  {
+      "question": "Who is Araya's parent?",
+      "expected": "ryoshu"
+  },
+  {
+      "question": "Who is Matthias's mother?",
+      "expected": "dias"
+  },
+  {
+      "question": "Who is Matthias's father?",
+      "expected": "ricardo"
+  },
+  {
+    "question": "Is Ricardo the father of Araya?",
+    "expected": "no"
+  },
+  {
+    "question": "Is Araya the mother of Ryoshu?",
+    "expected": "no"
+  }
+]
